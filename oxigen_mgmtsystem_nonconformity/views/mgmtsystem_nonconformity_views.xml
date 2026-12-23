@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 NuoBiT Solutions SL - Eric Antones <eantones@nuobit.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+    <!-- Any Knowledge document may be a procedure of a nonconformity, not only
+         the management system documents. A domain is one attribute, replaced by
+         each view that sets it, and Odoo applies the views that inherit a view in
+         the order of their priority: 99 applies this one after the others that
+         set it with the default priority, such as the one of
+         mgmtsystem_nonconformity_document_category. -->
+    <record id="view_mgmtsystem_nonconformity_form" model="ir.ui.view">
+        <field name="name">mgmtsystem.nonconformity.form - any document</field>
+        <field name="model">mgmtsystem.nonconformity</field>
+        <field
+            name="inherit_id"
+            ref="mgmtsystem_nonconformity.view_mgmtsystem_nonconformity_form"
+        />
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <field name="procedure_ids" position="attributes">
+                <attribute name="domain">[('type', '=', 'content')]</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>
